@@ -1,0 +1,6 @@
+{
+  "name": "Year in Review Analyst – Demo",
+  "description": "A mock-data frontend concept demonstration of a year-review analytics dashboard with predefined yearly metrics, monthly productivity charts, scripted insights, and an editorial annual story.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

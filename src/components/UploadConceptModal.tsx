@@ -9,8 +9,7 @@ interface UploadConceptModalProps {
 interface PreviewFile {
   name: string;
   sizeLabel: string;
-  typeLabel: string;
-  source: 'User File Selection (Local UI Only)' | 'Mock Filename Preview';
+  source: 'Selected in Browser UI Only' | 'Mock Filename Preview';
 }
 
 export function UploadConceptModal({ isOpen, onClose }: UploadConceptModalProps) {
@@ -34,8 +33,7 @@ export function UploadConceptModal({ isOpen, onClose }: UploadConceptModalProps)
     setSelectedFile({
       name: file.name,
       sizeLabel: formatFileSize(file.size),
-      typeLabel: file.type || 'Local file selection',
-      source: 'User File Selection (Local UI Only)',
+      source: 'Selected in Browser UI Only',
     });
   };
 
@@ -47,16 +45,14 @@ export function UploadConceptModal({ isOpen, onClose }: UploadConceptModalProps)
     setSelectedFile({
       name: file.name,
       sizeLabel: formatFileSize(file.size),
-      typeLabel: file.type || 'Local file selection',
-      source: 'User File Selection (Local UI Only)',
+      source: 'Selected in Browser UI Only',
     });
   };
 
-  const handlePresetPreview = (name: string, sizeLabel: string, typeLabel: string) => {
+  const handlePresetPreview = (name: string, sizeLabel: string) => {
     setSelectedFile({
       name,
       sizeLabel,
-      typeLabel,
       source: 'Mock Filename Preview',
     });
   };
@@ -75,17 +71,17 @@ export function UploadConceptModal({ isOpen, onClose }: UploadConceptModalProps)
               id="upload-demo-title"
               className="font-display text-lg font-semibold text-slate-900"
             >
-              Data Import Concept Preview
+              Document Upload Demo
             </h2>
             <p className="text-xs text-slate-500">
-              Visual interface mockup · No file parsing or analysis occurs
+              Demonstration UI only · No parsing, extraction, or analysis
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
             className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-            aria-label="Close upload preview"
+            aria-label="Close document upload demo"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -95,9 +91,9 @@ export function UploadConceptModal({ isOpen, onClose }: UploadConceptModalProps)
           <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50/70 px-4 py-3 text-sm text-amber-950">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
             <p className="leading-relaxed">
-              <span className="font-medium">Visual demonstration only:</span> Any file chosen below
-              is shown solely to preview the import layout. Nothing is uploaded, read, or analyzed,
-              and all dashboard screens continue displaying the fixed 2025 fictional sample dataset.
+              <span className="font-medium">Demonstration only:</span> Selected files are not
+              uploaded, parsed, or analyzed. All dashboard statistics and the predefined yearly
+              summary remain unchanged using static sample data.
             </p>
           </div>
 
@@ -118,29 +114,23 @@ export function UploadConceptModal({ isOpen, onClose }: UploadConceptModalProps)
               <Upload className="h-5 w-5" aria-hidden="true" />
             </div>
             <p className="font-display text-sm font-semibold text-slate-900">
-              Drop a calendar or task export here to preview the UI state
+              Drop a document here to preview the upload interface
             </p>
             <p className="mt-1 text-xs text-slate-500">
-              Concept formats: CSV, JSON, or ICS · Stays strictly in visual UI preview
+              PDF, CSV, JSON, or ICS · Visual UI state only
             </p>
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="rounded-lg bg-blue-700 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-blue-800 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                className="rounded-lg bg-blue-700 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-blue-800 whitespace-nowrap shrink-0"
               >
-                Choose File for Preview
+                Choose File (UI Preview)
               </button>
               <button
                 type="button"
-                onClick={() =>
-                  handlePresetPreview(
-                    'clara-2025-sample-calendar.csv',
-                    '142.4 KB',
-                    'Sample CSV Filename'
-                  )
-                }
-                className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                onClick={() => handlePresetPreview('2025-expenses-sample.csv', '96.2 KB')}
+                className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0"
               >
                 Simulate Sample Filename
               </button>
@@ -148,14 +138,14 @@ export function UploadConceptModal({ isOpen, onClose }: UploadConceptModalProps)
             <input
               ref={fileInputRef}
               type="file"
-              accept=".csv,.json,.ics,.txt"
+              accept=".pdf,.csv,.json,.ics,.txt"
               onChange={handleFileInput}
               className="hidden"
-              aria-label="Choose local file for visual preview only"
+              aria-label="Choose local document for visual preview only"
             />
           </div>
 
-          {selectedFile ? (
+          {selectedFile && (
             <div className="rounded-xl border border-slate-200 bg-white p-4">
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-start gap-3 min-w-0">
@@ -185,15 +175,8 @@ export function UploadConceptModal({ isOpen, onClose }: UploadConceptModalProps)
                 </button>
               </div>
               <div className="mt-3 border-t border-slate-100 pt-3 text-xs text-slate-600">
-                Preview status: File metadata displayed visually. No contents were read or processed,
-                and the dashboard remains populated with the fixed 2025 sample dataset.
+                Not analyzed: Static yearly summary and sample figures remain unchanged.
               </div>
-            </div>
-          ) : (
-            <div className="border-t border-slate-100 pt-3 text-xs text-slate-500">
-              In a full production version, this step would validate column schemas before
-              computing yearly metrics. In this frontend demo, it illustrates the upload interface
-              only.
             </div>
           )}
         </div>
@@ -204,7 +187,7 @@ export function UploadConceptModal({ isOpen, onClose }: UploadConceptModalProps)
             onClick={onClose}
             className="rounded-lg bg-slate-900 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-slate-800 whitespace-nowrap shrink-0"
           >
-            Return to Sample Dashboard
+            Return to Dashboard
           </button>
         </div>
       </div>

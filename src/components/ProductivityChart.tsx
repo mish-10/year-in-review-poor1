@@ -1,6 +1,10 @@
 import { MonthlyMetric } from '../data/sampleYearData';
 
-export type ChartMetricKey = 'focusHours' | 'deliverables' | 'meetingHours';
+export type ChartMetricKey =
+  | 'focusHours'
+  | 'deliverables'
+  | 'meetingHours'
+  | 'expenseAmount';
 
 interface ProductivityChartProps {
   data: MonthlyMetric[];
@@ -12,28 +16,32 @@ interface ProductivityChartProps {
 
 const METRIC_META: Record<
   ChartMetricKey,
-  { label: string; unit: string; maxCeiling: number; barColor: string; activeColor: string }
+  { label: string; unit: string; prefix?: string; maxCeiling: number; activeColor: string }
 > = {
   focusHours: {
     label: 'Deep Focus Hours',
     unit: 'hrs',
     maxCeiling: 140,
-    barColor: '#CBD5E1',
     activeColor: '#1D4ED8',
   },
   deliverables: {
     label: 'Completed Deliverables',
     unit: 'items',
     maxCeiling: 50,
-    barColor: '#CBD5E1',
     activeColor: '#0F766E',
   },
   meetingHours: {
     label: 'Meeting Hours',
     unit: 'hrs',
     maxCeiling: 50,
-    barColor: '#CBD5E1',
     activeColor: '#B45309',
+  },
+  expenseAmount: {
+    label: 'Monthly Sample Expenses',
+    unit: '',
+    prefix: '$',
+    maxCeiling: 600,
+    activeColor: '#334155',
   },
 };
 
@@ -47,7 +55,7 @@ export function ProductivityChart({
   const meta = METRIC_META[metric];
   const svgWidth = 760;
   const svgHeight = height;
-  const padLeft = 44;
+  const padLeft = 48;
   const padRight = 16;
   const padTop = 20;
   const padBottom = 34;
@@ -64,6 +72,9 @@ export function ProductivityChart({
       ? data.reduce((acc, item) => acc + item[metric], 0) / data.length
       : 0;
   const averageY = padTop + plotHeight - (averageValue / meta.maxCeiling) * plotHeight;
+
+  const formatValue = (value: number) =>
+    meta.prefix ? `${meta.prefix}${value}` : `${value}`;
 
   return (
     <div className="w-full overflow-x-auto">
@@ -91,13 +102,12 @@ export function ProductivityChart({
                 textAnchor="end"
                 className="fill-slate-500 text-[11px] font-mono tabular-nums"
               >
-                {tickVal}
+                {formatValue(tickVal)}
               </text>
             </g>
           );
         })}
 
-        {/* Average reference dashed line */}
         {data.length > 1 && (
           <g>
             <line
@@ -115,7 +125,9 @@ export function ProductivityChart({
               textAnchor="end"
               className="fill-slate-500 text-[10px] font-mono tabular-nums"
             >
-              Avg {averageValue.toFixed(1)} {meta.unit}
+              Avg {meta.prefix ?? ''}
+              {averageValue.toFixed(0)}
+              {meta.unit ? ` ${meta.unit}` : ''}
             </text>
           </g>
         )}
@@ -127,7 +139,9 @@ export function ProductivityChart({
           const x = centerX - barWidth / 2;
           const y = padTop + plotHeight - barHeight;
 
-          const isSelected = selectedMonth ? selectedMonth === item.month : item.statusLabel === 'Peak Output';
+          const isSelected = selectedMonth
+            ? selectedMonth === item.month
+            : item.statusLabel === 'Peak Output';
           const fill = isSelected ? meta.activeColor : '#94A3B8';
           const opacity = selectedMonth && selectedMonth !== item.month ? 0.48 : 0.92;
 
@@ -155,7 +169,7 @@ export function ProductivityChart({
                   isSelected ? 'fill-slate-900 font-semibold' : 'fill-slate-500'
                 }`}
               >
-                {val}
+                {formatValue(val)}
               </text>
               <text
                 x={centerX}
@@ -168,7 +182,7 @@ export function ProductivityChart({
                 {item.shortMonth}
               </text>
               <title>
-                {`${item.month}: ${val} ${meta.unit} (${item.primaryTheme})`}
+                {`${item.month}: ${formatValue(val)}${meta.unit ? ` ${meta.unit}` : ''} (${item.primaryTheme})`}
               </title>
             </g>
           );

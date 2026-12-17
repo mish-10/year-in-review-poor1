@@ -1,12 +1,14 @@
-import { ArrowRight, Upload } from 'lucide-react';
+import { ArrowRight, FileText, Upload } from 'lucide-react';
 import { useState } from 'react';
 import {
-  MILESTONES,
-  MONTHLY_PRODUCTIVITY,
-  SAMPLE_INSIGHTS,
+  ACHIEVEMENTS,
+  EXPENSE_CATEGORIES,
+  MONTHLY_ACTIVITY,
+  RECOMMENDATIONS_2026,
+  SAMPLE_CHALLENGES,
   SAMPLE_PROFILE,
+  STATIC_YEARLY_SUMMARY,
   ScreenId,
-  TIME_ALLOCATIONS,
   YEARLY_STATS,
 } from '../data/sampleYearData';
 import { DemoNoticeBar, ProfileAvatar } from './DemoNoticeBar';
@@ -19,10 +21,11 @@ interface DashboardScreenProps {
 
 export function DashboardScreen({ onNavigate, onOpenUploadModal }: DashboardScreenProps) {
   const [chartMetric, setChartMetric] = useState<ChartMetricKey>('focusHours');
+  const [coverError, setCoverError] = useState(false);
 
   return (
     <div className="space-y-6">
-      {/* Header row with sample persona & clear concept disclaimer */}
+      {/* Yearly Overview Header */}
       <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 sm:flex-row sm:items-center">
         <div className="flex items-center gap-4">
           <ProfileAvatar size="md" />
@@ -35,7 +38,7 @@ export function DashboardScreen({ onNavigate, onOpenUploadModal }: DashboardScre
               {SAMPLE_PROFILE.totalTrackedDays} Sample Days Logged
             </p>
             <h1 className="mt-0.5 font-display text-2xl font-bold tracking-tight text-slate-900">
-              {SAMPLE_PROFILE.name} — 2025 Overview
+              {SAMPLE_PROFILE.name} — Yearly Overview
             </h1>
             <p className="text-sm text-slate-600">{SAMPLE_PROFILE.role}</p>
           </div>
@@ -48,26 +51,72 @@ export function DashboardScreen({ onNavigate, onOpenUploadModal }: DashboardScre
             className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0"
           >
             <Upload className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
-            Upload Concept UI
+            Upload Demo Modal
           </button>
           <button
             type="button"
-            onClick={() => onNavigate('story')}
+            onClick={() => onNavigate('upload')}
             className="inline-flex items-center gap-2 rounded-lg bg-blue-700 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-blue-800 whitespace-nowrap shrink-0"
           >
-            Read 2025 Sample Story
+            Open Document Upload Page
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>
       </div>
 
       <DemoNoticeBar
-        title="Mock-Data Concept Demonstration"
+        title="Basic Edition Prototype"
         description={SAMPLE_PROFILE.demoNotice}
       />
 
-      {/* 4 Yearly KPI Cards */}
-      <section aria-label="Yearly Sample Statistics">
+      {/* Predefined Static Yearly Summary */}
+      <section
+        aria-label="Predefined Yearly Summary"
+        className="grid grid-cols-1 overflow-hidden rounded-2xl border border-slate-200 bg-white lg:grid-cols-12"
+      >
+        <div className="p-6 lg:col-span-8">
+          <p className="text-xs font-medium text-slate-500">
+            {STATIC_YEARLY_SUMMARY.subtitle}
+          </p>
+          <h2 className="mt-1 font-display text-lg font-semibold text-slate-900">
+            {STATIC_YEARLY_SUMMARY.heading}
+          </h2>
+          <div className="mt-3 space-y-3 text-sm leading-relaxed text-slate-700">
+            {STATIC_YEARLY_SUMMARY.paragraphs.map((paragraph, index) => (
+              <p key={index}>{paragraph}</p>
+            ))}
+          </div>
+        </div>
+
+        <div className="relative min-h-[180px] border-t border-slate-200 bg-slate-900 lg:col-span-4 lg:border-l lg:border-t-0">
+          {!coverError ? (
+            <img
+              src={SAMPLE_PROFILE.coverUrl}
+              alt="Minimalist morning desk representing the static 2025 yearly summary"
+              referrerPolicy="no-referrer"
+              onError={() => setCoverError(true)}
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center bg-slate-800 text-slate-400">
+              <FileText className="h-8 w-8" aria-hidden="true" />
+            </div>
+          )}
+          <div
+            className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-transparent"
+            aria-hidden="true"
+          />
+          <div className="absolute inset-x-0 bottom-0 p-4 text-xs text-slate-100">
+            <p className="font-medium text-white">Static Summary Guarantee</p>
+            <p className="mt-0.5 text-slate-200">
+              This summary stays fixed regardless of clicks, filters, or demo file selections.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Productivity & Yearly Statistics */}
+      <section aria-label="Productivity Statistics">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {YEARLY_STATS.map((stat) => (
             <div
@@ -89,32 +138,33 @@ export function DashboardScreen({ onNavigate, onOpenUploadModal }: DashboardScre
         </div>
       </section>
 
-      {/* Main Chart + Time Allocation Grid */}
+      {/* Monthly Activity Chart + Expense Summary */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="rounded-xl border border-slate-200 bg-white p-6 lg:col-span-8">
+        <section className="rounded-xl border border-slate-200 bg-white p-6 lg:col-span-8">
           <div className="flex flex-col justify-between gap-4 border-b border-slate-100 pb-4 sm:flex-row sm:items-center">
             <div>
               <h2 className="font-display text-lg font-semibold text-slate-900">
-                Monthly Productivity Snapshot
+                Monthly Activity Chart
               </h2>
               <p className="text-xs text-slate-500">
-                Fixed 2025 sample figures · Click “Full Chart & Table” for month-by-month detail
+                Hardcoded 2025 monthly activity · Switch metric to preview sample activity
               </p>
             </div>
 
-            <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-1">
+            <div className="flex flex-wrap items-center gap-1 rounded-lg bg-slate-100 p-1">
               {(
                 [
                   { id: 'focusHours', label: 'Focus Hrs' },
                   { id: 'deliverables', label: 'Deliverables' },
                   { id: 'meetingHours', label: 'Meetings' },
+                  { id: 'expenseAmount', label: 'Expenses' },
                 ] as const
               ).map((option) => (
                 <button
                   key={option.id}
                   type="button"
                   onClick={() => setChartMetric(option.id)}
-                  className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  className={`rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                     chartMetric === option.id
                       ? 'bg-white text-slate-900 shadow-sm'
                       : 'text-slate-600 hover:text-slate-900'
@@ -127,94 +177,153 @@ export function DashboardScreen({ onNavigate, onOpenUploadModal }: DashboardScre
           </div>
 
           <div className="pt-4">
-            <ProductivityChart data={MONTHLY_PRODUCTIVITY} metric={chartMetric} />
+            <ProductivityChart data={MONTHLY_ACTIVITY} metric={chartMetric} />
           </div>
 
           <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-500">
-            <span>Highlighted bars mark peak output months in the sample dataset</span>
+            <span>Peak output months highlighted in solid accent color</span>
             <button
               type="button"
               onClick={() => onNavigate('productivity')}
               className="inline-flex items-center gap-1 font-medium text-blue-700 hover:text-blue-800 whitespace-nowrap shrink-0"
             >
-              Full Chart & Table
+              Productivity & Achievements
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           </div>
-        </div>
+        </section>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-6 lg:col-span-4">
-          <div className="border-b border-slate-100 pb-4">
-            <h2 className="font-display text-lg font-semibold text-slate-900">
-              Sample Focus Allocation
-            </h2>
-            <p className="text-xs text-slate-500">
-              1,284 deep-focus hours by craft category
-            </p>
+        <section className="rounded-xl border border-slate-200 bg-white p-6 lg:col-span-4">
+          <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-4">
+            <div>
+              <h2 className="font-display text-lg font-semibold text-slate-900">
+                Expense Summary
+              </h2>
+              <p className="text-xs text-slate-500">
+                $4,860 annual sample spend · $405/mo avg
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('expenses')}
+              className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 hover:text-blue-800 whitespace-nowrap shrink-0"
+            >
+              Details
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
           </div>
 
           <div className="divide-y divide-slate-100">
-            {TIME_ALLOCATIONS.map((item) => (
-              <div key={item.category} className="py-3.5">
+            {EXPENSE_CATEGORIES.map((item) => (
+              <div key={item.id} className="py-3.5">
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="text-sm font-medium text-slate-800">{item.category}</span>
                   <span className="font-mono text-xs font-semibold text-slate-900 tabular-nums shrink-0">
-                    {item.sharePercent}%
+                    ${item.annualAmount.toLocaleString()}
                   </span>
                 </div>
                 <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-100">
                   <div
-                    className="h-full rounded-full bg-blue-700"
+                    className="h-full rounded-full bg-slate-700"
                     style={{ width: `${item.sharePercent}%` }}
                   />
                 </div>
                 <div className="mt-1.5 flex items-center justify-between text-xs text-slate-500 tabular-nums">
-                  <span>{item.hours} sample hrs</span>
-                  <span>{item.baselineDelta}</span>
+                  <span>{item.sharePercent}% of sample total</span>
+                  <span>${Math.round(item.annualAmount / 12)}/mo avg</span>
                 </div>
               </div>
             ))}
           </div>
-        </div>
+        </section>
       </div>
 
-      {/* Bottom Preview Strip: Sample Insights & Top Milestones */}
+      {/* Achievement Cards Preview */}
+      <section aria-label="Achievement Cards" className="space-y-4">
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="font-display text-lg font-semibold text-slate-900">
+              Achievement Cards
+            </h2>
+            <p className="text-xs text-slate-500">
+              Selected highlights from the hardcoded 2025 sample dataset
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('productivity')}
+            className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 hover:text-blue-800 whitespace-nowrap shrink-0"
+          >
+            View All 6 Achievements
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          {ACHIEVEMENTS.slice(0, 3).map((item) => (
+            <article
+              key={item.id}
+              className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5"
+            >
+              <div>
+                <p className="text-xs text-slate-500">
+                  {item.dateLabel}
+                  <span className="mx-1.5 text-slate-300" aria-hidden="true">
+                    ·
+                  </span>
+                  {item.category}
+                </p>
+                <h3 className="mt-1.5 font-display text-base font-semibold text-slate-900">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.summary}</p>
+              </div>
+              <p className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-700">
+                <span className="font-medium text-slate-900">Sample result: </span>
+                {item.sampleOutcome}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Challenges & Recommendations Preview */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <section className="rounded-xl border border-slate-200 bg-white p-6">
           <div className="flex items-center justify-between border-b border-slate-100 pb-4">
             <div>
               <h2 className="font-display text-lg font-semibold text-slate-900">
-                Sample Insights Preview
+                Sample Challenges
               </h2>
               <p className="text-xs text-slate-500">
-                Pre-authored sample observations · Not live AI output
+                Predefined friction points observed in 2025 sample logs
               </p>
             </div>
             <button
               type="button"
-              onClick={() => onNavigate('insights')}
+              onClick={() => onNavigate('challenges')}
               className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 hover:text-blue-800 whitespace-nowrap shrink-0"
             >
-              All 6 Insights
+              Full Section
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           </div>
 
           <div className="divide-y divide-slate-100">
-            {SAMPLE_INSIGHTS.slice(0, 3).map((insight) => (
-              <div key={insight.id} className="py-4 first:pt-4 last:pb-0">
+            {SAMPLE_CHALLENGES.map((challenge) => (
+              <div key={challenge.id} className="py-4 first:pt-4 last:pb-0">
                 <p className="text-xs text-slate-500">
-                  {insight.theme}
+                  {challenge.period}
                   <span className="mx-1.5 text-slate-300" aria-hidden="true">
                     ·
                   </span>
-                  {insight.priority}
+                  {challenge.area}
                 </p>
                 <h3 className="mt-1 font-display text-sm font-semibold text-slate-900">
-                  {insight.title}
+                  {challenge.title}
                 </h3>
                 <p className="mt-1 text-sm leading-relaxed text-slate-600">
-                  {insight.observation}
+                  {challenge.description}
                 </p>
               </div>
             ))}
@@ -225,38 +334,36 @@ export function DashboardScreen({ onNavigate, onOpenUploadModal }: DashboardScre
           <div className="flex items-center justify-between border-b border-slate-100 pb-4">
             <div>
               <h2 className="font-display text-lg font-semibold text-slate-900">
-                Predefined Milestones Preview
+                Next-Year Recommendations
               </h2>
               <p className="text-xs text-slate-500">
-                Representative highlights from the 2025 sample year
+                Static 2026 planning ideas paired with sample targets
               </p>
             </div>
             <button
               type="button"
-              onClick={() => onNavigate('milestones')}
+              onClick={() => onNavigate('challenges')}
               className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 hover:text-blue-800 whitespace-nowrap shrink-0"
             >
-              All Milestones
+              Interactive Checklist
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           </div>
 
           <div className="divide-y divide-slate-100">
-            {MILESTONES.slice(0, 3).map((milestone) => (
-              <div key={milestone.id} className="py-4 first:pt-4 last:pb-0">
+            {RECOMMENDATIONS_2026.slice(0, 3).map((rec) => (
+              <div key={rec.id} className="py-4 first:pt-4 last:pb-0">
                 <p className="text-xs text-slate-500">
-                  {milestone.dateLabel}
+                  {rec.category}
                   <span className="mx-1.5 text-slate-300" aria-hidden="true">
                     ·
                   </span>
-                  {milestone.category}
+                  {rec.horizon}
                 </p>
                 <h3 className="mt-1 font-display text-sm font-semibold text-slate-900">
-                  {milestone.title}
+                  {rec.title}
                 </h3>
-                <p className="mt-1 text-sm leading-relaxed text-slate-600">
-                  {milestone.sampleOutcome}
-                </p>
+                <p className="mt-1 text-sm leading-relaxed text-slate-600">{rec.rationale}</p>
               </div>
             ))}
           </div>

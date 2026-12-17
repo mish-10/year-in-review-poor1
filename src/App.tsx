@@ -1,25 +1,20 @@
 import {
-  Award,
   BarChart3,
-  BookOpen,
   Compass,
   LayoutDashboard,
-  Lightbulb,
   Menu,
-  MessageSquare,
+  Receipt,
   Upload,
   X,
 } from 'lucide-react';
 import { ComponentType, useEffect, useState } from 'react';
-import { AssistantScreen } from './components/AssistantScreen';
+import { ChallengesScreen } from './components/ChallengesScreen';
 import { DashboardScreen } from './components/DashboardScreen';
 import { ProfileAvatar } from './components/DemoNoticeBar';
-import { InsightsScreen } from './components/InsightsScreen';
-import { MilestonesScreen } from './components/MilestonesScreen';
+import { ExpensesScreen } from './components/ExpensesScreen';
 import { ProductivityScreen } from './components/ProductivityScreen';
-import { RecommendationsScreen } from './components/RecommendationsScreen';
-import { StoryScreen } from './components/StoryScreen';
 import { UploadConceptModal } from './components/UploadConceptModal';
+import { UploadScreen } from './components/UploadScreen';
 import { SAMPLE_PROFILE, ScreenId } from './data/sampleYearData';
 
 interface NavItem {
@@ -29,13 +24,11 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { id: 'overview', label: 'Dashboard', icon: LayoutDashboard },
-  { id: 'productivity', label: 'Monthly Productivity', icon: BarChart3 },
-  { id: 'milestones', label: 'Milestones', icon: Award },
-  { id: 'insights', label: 'Sample Insights', icon: Lightbulb },
-  { id: 'assistant', label: 'Assistant Demo', icon: MessageSquare },
-  { id: 'recommendations', label: '2026 Recommendations', icon: Compass },
-  { id: 'story', label: 'Year-in-Review Story', icon: BookOpen },
+  { id: 'overview', label: 'Yearly Overview', icon: LayoutDashboard },
+  { id: 'productivity', label: 'Activity & Achievements', icon: BarChart3 },
+  { id: 'expenses', label: 'Expense Summary', icon: Receipt },
+  { id: 'challenges', label: 'Challenges & Plans', icon: Compass },
+  { id: 'upload', label: 'Document Upload Demo', icon: Upload },
 ];
 
 export default function App() {
@@ -56,7 +49,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
-      {/* Mobile Sidebar Backdrop */}
       {isMobileNavOpen && (
         <div
           className="fixed inset-0 z-40 bg-slate-900/40 lg:hidden"
@@ -78,7 +70,7 @@ export default function App() {
             onClick={() => handleSelectScreen('overview')}
             className="text-left font-display text-sm font-bold tracking-tight text-slate-900 whitespace-nowrap truncate"
           >
-            Year in Review Analyst
+            Year-in-Review Analyst
           </button>
           <button
             type="button"
@@ -92,7 +84,7 @@ export default function App() {
 
         <div className="border-b border-slate-100 px-5 py-3">
           <p className="text-xs font-medium text-slate-500">
-            Visual Concept Demo · 2025 Sample
+            Basic Edition · Static Sample Data
           </p>
         </div>
 
@@ -132,7 +124,7 @@ export default function App() {
                 {SAMPLE_PROFILE.name}
               </p>
               <p className="truncate text-xs text-slate-500">
-                Sample Profile · Mock Data
+                Fictional 2025 Sample Profile
               </p>
             </div>
           </div>
@@ -154,7 +146,7 @@ export default function App() {
 
             <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-2 text-xs sm:text-sm">
               <span className="hidden truncate font-medium text-slate-500 sm:inline">
-                Year in Review Analyst – Demo
+                Year-in-Review Analyst – Basic Edition
               </span>
               <span className="hidden text-slate-300 sm:inline" aria-hidden="true">
                 /
@@ -171,7 +163,7 @@ export default function App() {
             className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-slate-800 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
           >
             <Upload className="h-3.5 w-3.5" aria-hidden="true" />
-            Preview Upload UI
+            Upload Demo
           </button>
         </header>
 
@@ -183,21 +175,18 @@ export default function App() {
             />
           )}
           {activeScreen === 'productivity' && <ProductivityScreen />}
-          {activeScreen === 'milestones' && <MilestonesScreen />}
-          {activeScreen === 'insights' && <InsightsScreen />}
-          {activeScreen === 'assistant' && (
-            <AssistantScreen onNavigate={handleSelectScreen} />
-          )}
-          {activeScreen === 'recommendations' && <RecommendationsScreen />}
-          {activeScreen === 'story' && <StoryScreen />}
+          {activeScreen === 'expenses' && <ExpensesScreen />}
+          {activeScreen === 'challenges' && <ChallengesScreen />}
+          {activeScreen === 'upload' && <UploadScreen onNavigate={handleSelectScreen} />}
         </main>
 
         <footer className="border-t border-slate-200 bg-white px-4 py-4 sm:px-8">
           <div className="mx-auto flex max-w-[1200px] flex-col justify-between gap-2 text-xs text-slate-500 sm:flex-row sm:items-center">
             <p>
-              Year in Review Analyst – Demo · Fictional sample data for visual demonstration only
+              Year-in-Review Analyst – Basic Edition · Static sample prototype for visual
+              demonstration
             </p>
-            <p>No live AI model, backend service, or file analysis is active</p>
+            <p>No AI API, real-time analysis, or document extraction is active</p>
           </div>
         </footer>
       </div>

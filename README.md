@@ -37,3 +37,20 @@ The static production bundle is generated in `dist/`.
    - **Build Command:** `npm run build`
    - **Output Directory:** `dist`
 4. Click **Deploy**—no environment variables or API keys are required.
+
+## Deploy on Render
+
+### Option A: Static Site (Recommended — `render.yaml` included)
+
+1. Push this repository to GitHub and create a **Static Site** (or Blueprint) in [Render](https://dashboard.render.com/).
+2. Render uses the configuration in `render.yaml`:
+   - **Build Command:** `npm install && npm run build`
+   - **Publish Directory:** `dist`
+   - **Rewrite Rule:** `/*` → `/index.html`
+
+### Option B: Web Service Fallback (`npm start`)
+
+If deploying as a Render Web Service:
+- **Build Command:** `npm install && npm run build`
+- **Start Command:** `npm start` (runs `vite preview --host 0.0.0.0 --port ${PORT:-3000}`)
+
